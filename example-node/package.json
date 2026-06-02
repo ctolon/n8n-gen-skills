@@ -1,0 +1,59 @@
+{
+  "name": "n8n-nodes-weather",
+  "version": "0.1.0",
+  "description": "Example n8n community node package: get current weather from the OpenWeatherMap API (declarative + programmatic style nodes).",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "weather",
+    "openweathermap"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/your-org/n8n-nodes-weather",
+  "author": {
+    "name": "Your Name",
+    "email": "you@example.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/n8n-nodes-weather.git"
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "rimraf dist && tsc && gulp build:icons",
+    "dev": "tsc --watch",
+    "format": "prettier nodes credentials --write",
+    "lint": "eslint nodes credentials package.json",
+    "lintfix": "eslint nodes credentials package.json --fix",
+    "prepublishOnly": "npm run build && npm run lint"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/WeatherApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/WeatherApi/WeatherApi.node.js",
+      "dist/nodes/WeatherTool/WeatherTool.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "~8.32.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-n8n-nodes-base": "^1.16.3",
+    "gulp": "^5.0.0",
+    "n8n-workflow": "^1.82.0",
+    "prettier": "^3.5.3",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.8.2"
+  }
+}

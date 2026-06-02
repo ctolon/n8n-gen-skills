@@ -1,0 +1,26 @@
+# Optional CI to keep the ai-helpers kit healthy. Copy to
+# `.github/workflows/validate-ai-helpers.yml` IN THE REPO THAT HOSTS the kit
+# (i.e. this teaching repo), not in a downstream node package.
+#
+# It runs the two maintenance scripts so the three reference mirrors can't drift and
+# the skill/instruction/prompt files stay well-formed.
+name: Validate ai-helpers
+
+on:
+  push:
+    paths: ['ai-helpers/**']
+  pull_request:
+    paths: ['ai-helpers/**']
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate kit structure
+        run: bash ai-helpers/scripts/validate-kit.sh
+      - name: Check mirror sync
+        run: bash ai-helpers/scripts/check-sync.sh
